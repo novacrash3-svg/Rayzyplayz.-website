@@ -1,0 +1,245 @@
+<header>
+   <p> <img src="https://yt3.ggpht.com/Yv211Q3nCEhcsBY4i339GhbX9AJr8Z27qUWVDV8gBvyDBv40wHsEQONR_Cv8VEf3p_fE7_tk=s88-c-k-c0x00ffffff-no-rj" alt="Channel Logo" class="header-img" /> </p>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>👾RAYZYPLAYZ👾</title>
+  <style>
+    @import url(<ahref="https://Rayzyplayz-chat.netlify.app/chatting.html">
+);
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Press Start 2P', sans-serif;
+      background-color: #01004d; /* Dark Red Background */
+      background-image: radial-gradient(rgba(255,0,0,0.1) 1px, transparent 1px);
+      background-size: 50px 50px; /* subtle grid texture */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .chat-container {
+      width: 400px;
+      max-width: 95%;
+      height: 500px;
+      background-color: rgba(0, 12, 50, 0.9);
+      border-radius: 20px;
+      box-shadow: 0 0 20px #000654aa, 0 0 30px #2600ff88;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 15px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chat-messages p {
+      max-width: 75%;
+      padding: 10px 15px;
+      border-radius: 25px;
+      background: linear-gradient(135deg, #130251, #16027a);
+      color: white;
+      font-size: 12px;
+      box-shadow: 0 2px 10px rgba(20, 5, 99, 0.3);
+      align-self: flex-start;
+      animation: bubbleFade 0.3s ease;
+    }
+
+    @keyframes bubbleFade {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    .chat-input {
+      display: flex;
+      border-top: 2px solid #000544;
+      background: rgba(0, 5, 50, 0.6);
+    }
+
+    .chat-input input {
+      flex: 1;
+      padding: 15px;
+      border: none;
+      outline: none;
+      font-family: 'Press Start 2P', sans-serif;
+      font-size: 12px;
+      color: white;
+      background: rgba(0,0,0,0.3);
+    }
+
+    .chat-input button {
+      padding: 15px;
+      border: none;
+      background: linear-gradient(135deg, #060457, #1400aa);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .chat-input button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #16018baa, 0 0 15px #1d016b88;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-input">
+      <input type="text" id="messageInput" placeholder="Type a message...">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    function sendMessage() {
+      const input = document.getElementById('messageInput');
+      const message = input.value.trim();
+      if (!message) return;
+
+      const chatMessages = document.getElementById('chatMessages');
+      const messageElement = document.createElement('p');
+      messageElement.textContent = message;
+      chatMessages.appendChild(messageElement);
+
+      input.value = "";
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    document.getElementById('messageInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') sendMessage();
+    });
+  </script>
+</body>
+</html>
+
+
+<body>
+  
+</body>
+
+
+<script>
+  const badWords = [
+    "stupid",
+  "idiot",
+  "hate",
+  "dumb",
+  "ugly",
+  "bastard",
+  "bitch",
+  "fuck",
+  "shit",
+  "gay",
+  "lesbian",
+  "ass",
+  "bitch ass",
+  "hag",
+  "gf",
+  "bf"
+"stupid",
+  "idiot",
+  "hate",
+  "dumb",
+  "ugly",
+  "bastard",
+  "bitch",
+  "fuck",
+  "shit",
+  "gay",
+  "lesbian",
+  "ass",
+  "bitch ass",
+  "hag",
+  "gf",
+  "bf"
+"stupid",
+  "idiot",
+  "hate",
+  "dumb",
+  "ugly",
+  "bastard",
+  "bitch",
+  "fuck",
+  "shit",
+  "gay",
+  "lesbian",
+  "ass",
+  "bitch ass",
+  "hag",
+  "gf",
+  "bf"
+  "stupid",
+  "shit",
+  "hate",
+  "dumb",
+  "ugly",
+  "bastard",
+  "bitch",
+  "fuck",
+  "shit",
+  "gay",
+  "lesbian",
+  "ass",
+  "bitch ass",
+  "hag",
+  "gf",
+  "bf"
+
+
+
+
+  ];
+
+  function cleanMessage(text) {
+    let cleaned = text;
+
+    badWords.forEach(word => {
+      const regex = new RegExp(word, "gi");
+      cleaned = cleaned.replace(regex, "****");
+    });
+
+    return cleaned;
+  }
+
+  function sendMessage() {
+    const input = document.getElementById('messageInput');
+    let message = input.value.trim();
+    if (!message) return;
+
+    // AI filter runs here 👇
+    message = cleanMessage(message);
+
+    const chatMessages = document.getElementById('chatMessages');
+    const messageElement = document.createElement('p');
+    messageElement.textContent = message;
+
+    chatMessages.appendChild(messageElement);
+
+    input.value = "";
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  document.getElementById('messageInput').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') sendMessage();
+  });
+</script>
+
+
+
+
+  
